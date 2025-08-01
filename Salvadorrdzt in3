@@ -1,0 +1,71 @@
+#include <iostream>
+#include <string>
+using namespace std;
+
+// Creación de la clase Videojuego
+class Videojuego {
+public:
+    // 6 miembros de datos de acceso público
+    string titulo;
+    string desarrollador;
+    int añoLanzamiento;
+    string genero;
+    float precio;
+    bool multijugador;
+
+    // Constructor por defecto
+    Videojuego() {}
+
+    // Método para mostrar información del videojuego
+    void mostrarInfo() {
+        cout << "Título: " << titulo << endl;
+        cout << "Desarrollador: " << desarrollador << endl;
+        cout << "Año de lanzamiento: " << añoLanzamiento << endl;
+        cout << "Género: " << genero << endl;
+        cout << "Precio: $" << precio << endl;
+        cout << "Multijugador: " << (multijugador ? "Sí" : "No") << endl;
+        cout << "-------------------------" << endl;
+    }
+};
+
+// Plantilla de construcción
+Videojuego construccion(string tit = "Desconocido", string des = "Desconocido", 
+                       int año = 0, string gen = "Desconocido", 
+                       float prec = 0.0, bool multi = false) {
+    Videojuego nuevoJuego;
+    nuevoJuego.titulo = tit;
+    nuevoJuego.desarrollador = des;
+    nuevoJuego.añoLanzamiento = año;
+    nuevoJuego.genero = gen;
+    nuevoJuego.precio = prec;
+    nuevoJuego.multijugador = multi;
+    return nuevoJuego;
+}
+
+int main() {
+    // Creación de 3 instancias de objetos
+    Videojuego juego1 = construccion("The Legend of Zelda: Breath of the Wild", 
+                                    "Nintendo EPD", 2017, "Aventura", 59.99, true);
+    
+    Videojuego juego2 = construccion("Red Dead Redemption 2", "Rockstar Games", 2018);
+    juego2.genero = "Acción-Aventura";
+    juego2.precio = 49.99;
+    juego2.multijugador = true;
+    
+    Videojuego juego3 = construccion();
+    juego3.titulo = "Minecraft";
+    juego3.desarrollador = "Mojang Studios";
+    juego3.añoLanzamiento = 2011;
+    juego3.genero = "Sandbox";
+    juego3.precio = 26.95;
+    juego3.multijugador = true;
+
+    // Mostrar información de los juegos
+    cout << "\nInformación de los videojuegos:\n";
+    cout << "===============================\n";
+    juego1.mostrarInfo();
+    juego2.mostrarInfo();
+    juego3.mostrarInfo();
+
+    return 0;
+}
